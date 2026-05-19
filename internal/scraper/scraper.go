@@ -2,6 +2,7 @@ package scraper
 
 import (
 	"errors"
+	"log"
 	"net/http"
 	"sync"
 	"time"
@@ -83,6 +84,7 @@ func GetDollarPrice() (*DollarPrice, error) {
 
 	cachedPrice = price
 	lastFetchedAt = time.Now()
+	log.Println("precio cacheado...")
 
 	return price, nil
 }
